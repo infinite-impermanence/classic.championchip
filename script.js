@@ -1,5 +1,3 @@
-import { CARDS } from "./cards.js"
-
 const MAX_COPIES = 3
 const META_POINTS = [0, 2, 6, 14]
 const COST_POINTS = [0, 1, 3, 7]
@@ -7,7 +5,7 @@ const AUX_POINTS = 2
 const INITIAL_POINTS = 10
 const DEFAULT_NAME = "deck_list"
 let points = INITIAL_POINTS
-let deck = []
+let deck = loadDeckList()
 
 function saveDeckList() {
     localStorage.setItem(DEFAULT_NAME, JSON.stringify(deck))
@@ -53,22 +51,6 @@ function syncPoints() {
     }
 }
 
-addCard(CARDS[1])
-addCard(CARDS[1])
-addCard(CARDS[60])
-removeCard(CARDS[60])
-removeCard(CARDS[60])
-addCard(CARDS[100])
-addCard(CARDS[100])
-addCard(CARDS[100])
-addCard(CARDS[100])
-addCard(CARDS[1])
-
 syncPoints()
 
-console.log(`DECKLIST = `, deck)
-console.log(points)
-
-for (let card of deck) {
-    console.log(`carta: ${card.name} / ${card.type} / ${card.quantity}`)
-}
+export { deck, points, addCard, removeCard }
