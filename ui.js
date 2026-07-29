@@ -5,37 +5,35 @@ let pointsDisplay = document.getElementById("points")
 let shopList = document.getElementById("shopList")
 let deckList = document.getElementById("deckList")
 
-pointsDisplay.innerText = points
-
-shopList.addEventListener("click", (event) => {
-    let button = event.target.closest("button").className
-    let { name, type } = event.target.closest(".card").dataset
-
-    if (button === "add") {
-        addCard({ name, type })
-        pointsDisplay.innerText = points
-        renderDeckList()
-    } else if (button === "remove") {
-        removeCard({ name })
-        pointsDisplay.innerText = points
-        renderDeckList()
-    }
+shopList.addEventListener("click", event => {
+    handleAddRemoveButton(event)
 })
 
 deckList.addEventListener("click", event => {
-    let button = event.target.closest("button").className
+    handleAddRemoveButton(event) 
+})
+
+function handleAddRemoveButton(event) {
+    let button = event.target.closest("button")
+
+    if (button === null) return
+
+    let buttonClass = button.className
     let { name, type } = event.target.closest(".card").dataset
 
-    if (button === "add") {
+    if (buttonClass === "add") {
         addCard({ name, type })
-        pointsDisplay.innerText = points
-        renderDeckList()
-    } else if (button === "remove") {
-        removeCard({ name, type })
-        pointsDisplay.innerText = points
-        renderDeckList()
+    } else if (buttonClass === "remove") {
+        removeCard({ name })
     }
-})
+
+    updatePointsDisplay()
+    renderDeckList()
+}
+
+function updatePointsDisplay() {
+    pointsDisplay.innerText = points
+}
 
 function renderShopList() {
     shopList.innerHTML = CARDS.slice(0, 10).map(card => `
