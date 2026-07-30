@@ -61,12 +61,14 @@ function updatePointsDisplay() {
     pointsDisplay.innerText = points
 }
 
-function renderShopList() {
-    shopList.innerHTML = CARDS.slice(0, 10).map(card => `
+function renderShopList(cards) {
+    cards = cards || CARDS
+    shopList.innerHTML = cards.slice(0, 10).map(card => `
         <li class="card"
         data-name="${card.name}"
         data-type="${card.type}">
             <span>${card.name}</span>
+            <span>${card.type}</span>
             <span><button class="add">ADD</button>
             </span><span><button class="remove">REMOVER</button></span>
         </li>
@@ -88,5 +90,4 @@ function renderDeckList() {
     ).join("")
 }
 
-renderShopList()
 renderDeckList()
