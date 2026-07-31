@@ -1,0 +1,8 @@
+export const pointsDisplay = document.getElementById("points")
+export const shopList = document.getElementById("shopList")
+export const deckList = document.getElementById("deckList")
+export const searchInput = document.getElementById("searchInput")
+export const searchButton = document.getElementById("searchButton")
+export const auxCheckBox = document.getElementById("aux")
+export const costCheckBox = document.getElementById("cost")
+export const metaCheckBox = document.getElementById("meta")
