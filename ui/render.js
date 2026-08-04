@@ -16,7 +16,7 @@ function renderShopList(cards) {
     ).join("")
 }
 
-export function renderDeckList(deck) {
+function renderDeckList(deck) {
     deckList.innerHTML = deck.map(card => `
     <li class="card"
     data-name="${card.name}"
@@ -30,6 +30,8 @@ export function renderDeckList(deck) {
     ).join("")
 }
 
-export function updatePointsDisplay(points) {
+function updatePointsDisplay(points) {
     pointsDisplay.innerText = points
 }
+
+export { renderShopList, renderDeckList, updatePointsDisplay }
