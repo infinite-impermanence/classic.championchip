@@ -1,9 +1,9 @@
 import { CARDS } from "../data/cards.js"
-import { searchInput, auxCheckBox, costCheckBox, metaCheckBox } from "./dom.js"
+import { searchInput, incentiveCheckBox, costCheckBox, metaCheckBox, pageSize } from "./dom.js"
 
 export function search() {
     let activeFilters = []
-    if (auxCheckBox.checked) activeFilters.push("aux")
+    if (incentiveCheckBox.checked) activeFilters.push("incentive")
     if (costCheckBox.checked) activeFilters.push("cost")
     if (metaCheckBox.checked) activeFilters.push("meta")
 
