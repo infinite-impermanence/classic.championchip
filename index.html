@@ -1,66 +1,102 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-br">
 
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Torneio</title>
+    <title>Calculadora Classic Championchip</title>
     <link rel="stylesheet" href="./style.css">
-    <meta name="description" content="">
+    <meta name="description"
+        content="Confira se seu deck para o Classic Championchip está com a quantidade de pontos correta!">
+
+    <meta property="og:title" content="Calculadora Classic Championchip">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="">
+    <meta property="og:image" content="./assets/classic_championchip.webp">
+    <meta property="og:image:alt" content="Banner do Classic Championchip">
+
+    <link rel="icon" href="./assets/favicon.ico" sizes="any" />
 </head>
 
 <body>
     <header>
-        <p>Pontos: <span id="points"></span></p>
-        <p>Estrutural: <span id="chosen"></span></p>
+        <h1>Classic Championchip</h1>
+        <p>Pontos: <output id="points">0</output></p>
+        <p>Estrutural: <output id="chosen">Nenhum</output></p>
     </header>
     <main>
         <section>
             <h2>Vitrine</h2>
-            <input id="searchInput" type="search"/>
-            <button id="searchButton">Search</button>
-            <label for="pageSize">Número de resultados</label>
-            <select name="pageSize" id="pageSize">
-                <option value="10">10</option>
-                <option value="15">15</option>
-            </select>
-            <label>
-                <input type="checkbox" id="incentive" name="incentive" />
-                Incentivo
-            </label>
-            <label>
-                <input type="checkbox" id="meta" name="meta" />
-                Meta
-            </label>
-            <label>
-                <input type="checkbox" id="cost" name="cost" />
-                Custo
-            </label>
+
+            <search>
+                <form>
+                    <label for="searchInput">Pesquisar cartas</label>
+                    <input id="searchInput" type="search" placeholder="Nome da carta..." />
+                    <button id="searchButton" type="submit">Pesquisar</button>
+                </form>
+            </search>
+
+            <form id="filtersForm">
+                <fieldset>
+                    <legend>Filtros da Vitrine</legend>
+                    <label>
+                        <input type="checkbox" id="incentive" name="incentive" />
+                        Incentivo
+                    </label>
+                    <label>
+                        <input type="checkbox" id="meta" name="meta" />
+                        Meta
+                    </label>
+                    <label>
+                        <input type="checkbox" id="cost" name="cost" />
+                        Custo
+                    </label>
+                </fieldset>
+                <div>
+                    <label for="pageSize">Número de resultados</label>
+                    <select name="pageSize" id="pageSize">
+                        <option value="10">10</option>
+                        <option value="15">15</option>
+                    </select>
+                </div>
+            </form>
             <ul id="shopList"></ul>
         </section>
+
         <section>
             <h2>Deck</h2>
             <ul id="deckList"></ul>
         </section>
+
         <section id="structural">
             <h2>Estrutural</h2>
-            <label><input type="radio" name="deckType" value="joey" checked> Joey Guerreiro do Tigrinho</label>
-            <label><input type="radio" name="deckType" value="slifer"> Slifer</label>
-            <label><input type="radio" name="deckType" value="ra"> Dragão Alado de Rá</label>
-            <label><input type="radio" name="deckType" value="toon"> Mundo Toon</label>
-            <label><input type="radio" name="deckType" value="hero"> Herói do Elemento</label>
-            <label><input type="radio" name="deckType" value="obelisco"> Obelisco</label>
-            <label><input type="radio" name="deckType" value="weevil"> Weevil Insetos</label>
-            <label><input type="radio" name="deckType" value="mago_negro"> Mago Negro</label>
-            <label><input type="radio" name="deckType" value="ciber"> Ciber Dragão</label>
-            <label><input type="radio" name="deckType" value="dragao_branco_olhos_azuis"> Dragão Branco de Olhos Azuis</label>
-            <label><input type="radio" name="deckType" value="harpia"> Harpia</label>
-            <label><input type="radio" name="deckType" value="ojamas"> Ojamas</label>
-            <label><input type="radio" name="deckType" value="dragao_negro_olhos_vermelhos"> Dragão Negro de Olhos Vermelhos</label>
-            <label><input type="radio" name="deckType" value="roide"> Syrus Roide</label>
-            <label><input type="radio" name="deckType" value="kuribuh"> Kuribuh</label>
-            <label><input type="radio" name="deckType" value="exodia"> Exodia</label>
+
+            <form>
+                <fieldset>
+                    <legend>Escolha seu estrutural</legend>
+                    <label><input type="radio" name="deckType" value="joey" checked> Joey Guerreiro do Tigrinho</label>
+                    <label><input type="radio" name="deckType" value="slifer"> Slifer</label>
+                    <label><input type="radio" name="deckType" value="ra"> Dragão Alado de Rá</label>
+                    <label><input type="radio" name="deckType" value="toon"> Mundo Toon</label>
+                    <label><input type="radio" name="deckType" value="hero"> Herói do Elemento</label>
+                    <label><input type="radio" name="deckType" value="obelisco"> Obelisco</label>
+                    <label><input type="radio" name="deckType" value="weevil"> Weevil Insetos</label>
+                    <label><input type="radio" name="deckType" value="mago_negro"> Mago Negro</label>
+                    <label><input type="radio" name="deckType" value="ciber"> Ciber Dragão</label>
+                    <label><input type="radio" name="deckType" value="dragao_branco_olhos_azuis"> Dragão Branco de Olhos
+                        Azuis</label>
+                    <label><input type="radio" name="deckType" value="harpia"> Harpia</label>
+                    <label><input type="radio" name="deckType" value="ojamas"> Ojamas</label>
+                    <label><input type="radio" name="deckType" value="dragao_negro_olhos_vermelhos"> Dragão Negro de
+                        Olhos
+                        Vermelhos</label>
+                    <label><input type="radio" name="deckType" value="roide"> Syrus Roide</label>
+                    <label><input type="radio" name="deckType" value="kuribuh"> Kuribuh</label>
+                    <label><input type="radio" name="deckType" value="exodia"> Exodia</label>
+                </fieldset>
+            </form>
         </section>
+
     </main>
     <script type="module" src="./main.js"></script>
 </body>
