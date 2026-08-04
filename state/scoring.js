@@ -1,7 +1,7 @@
 export const MAX_COPIES = 3
-export const META_POINTS = [0, 2, 6, 14]
-export const COST_POINTS = [0, 1, 3, 7]
+const META_POINTS = [0, 2, 6, 14]
 const META_PLUS_POINTS = [0, 5, 15, 35]
+const COST_POINTS = [0, 1, 3, 7]
 const INCENTIVE_POINTS = 2
 export const INITIAL_POINTS = 10
 
