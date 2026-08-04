@@ -13,5 +13,5 @@ export function search() {
         let matchesName = card.name.toLocaleLowerCase().includes(inputText)
         let matchesType = activeFilters.length === 0 || activeFilters.includes(card.type)
         return matchesName && matchesType
-    })
+    }).slice(0, pageSize.value)
 }

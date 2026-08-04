@@ -1,9 +1,9 @@
 import { shopList, deckList, pointsDisplay } from "./dom.js"
 import { CARDS } from "../data/cards.js"
 
-export function renderShopList(cards) {
+function renderShopList(cards) {
     cards = cards || CARDS
-    shopList.innerHTML = cards.slice(0, 10).map(card => `
+    shopList.innerHTML = cards.map(card => `
         <li class="card"
         data-name="${card.name}"
         data-type="${card.type}">
